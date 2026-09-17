@@ -77,7 +77,6 @@ int extract_option(const char * stegoFile, const char * outputFile, Parameters p
 			return -1;
 		}
 		int bit = delay_bit(&modified_audio[block_begin], BLOCKSIZE, header_p);
-		/** This could be done better but I'm at my mental limit **/
 		if (l < 32) { 
 			if (bit) blocksize |= (1U << (31 - l)); 
 		} else if (l < 64) { 
