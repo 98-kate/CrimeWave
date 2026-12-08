@@ -10,7 +10,9 @@
 #include <time.h>
 #include "dr_wav.h"
 #include <stdint.h>
-
+#include <errno.h>
+void errExit(const char szFmt[], ... );
+void usage(void);
 /** NOTE: When testing && altering block size --
 	 You are dealing with a trade-off between capacity, robustness, and imperceptibility.
 	 smaller block size = more bits/sec, greater risk of bit flips, shorter audio file required
@@ -24,6 +26,7 @@
 	that's 21.5 bits/sec. If the block size was 1024, we get 43 bits/sec, but our
 	correlation size is halved and makes extraction more fragile.
 **/
+#define arg required_argument
 
 #define default_blockSize 1024    // number of audio samples per bit of data
 #define default_delay0    100     // echo delay for bit 0
